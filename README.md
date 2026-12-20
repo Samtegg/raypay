@@ -2,9 +2,6 @@
 
 A mobile wallet app with demo money in Naira, built in 21 days with **no agentic AI and no vibe coding. I write the code myself and understand every line.**
 
-> **Status:** Day 1 of 21 done. Setup is complete and features start on day 2.
-> **Follow the build:** _add playlist link_
-
 **Disclaimer:** This is a portfolio demo. It uses demo money only, and no real money moves.
 
 ## What it will do
