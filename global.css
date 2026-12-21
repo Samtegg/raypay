@@ -1,3 +1,35 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  :root {
+    --color-background: 246 246 246; /* #F6F6F6 */
+    --color-surface: 255 255 255; /* #FFFFFF */
+    --color-surface-muted: 217 217 223; /* #D9D9DF */
+    --color-text: 30 30 35; /* #1E1E23 */
+    --color-text-muted: 105 105 124; /* #69697C */
+    --color-primary: 100 52 206; /* #6434CE */
+    --color-primary-pressed: 83 44 168; /* #532CA8 */
+    --color-border: 217 217 223; /* #D9D9DF */
+    --color-border-strong: 158 158 168; /* #9E9EA8 */
+    --color-success: 3 169 95; /* #03A95F */
+    --color-warning: 184 121 0; /* #B87900 */
+    --color-danger: 217 45 32; /* #D92D20 */
+  }
+
+  .dark:root {
+    --color-background: 0 0 2; /* #000002 */
+    --color-surface: 30 30 35; /* #1E1E23 */
+    --color-surface-muted: 51 51 60; /* #33333C */
+    --color-text: 246 246 246; /* #F6F6F6 */
+    --color-text-muted: 158 158 168; /* #9E9EA8 */
+    --color-primary: 127 86 217; /* #7F56D9 */
+    --color-primary-pressed: 100 52 206; /* #6434CE */
+    --color-border: 83 83 97; /* #535361 */
+    --color-border-strong: 158 158 168; /* #9E9EA8 */
+    --color-success: 35 179 115; /* #23B373 */
+    --color-warning: 238 173 51; /* #EEAD33 */
+    --color-danger: 223 72 60; /* #DF483C */
+  }
+}
