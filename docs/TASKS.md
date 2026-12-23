@@ -48,3 +48,23 @@ Build OfflineBanner. Install @react-native-community/netinfo today. Show a banne
 Build DemoNotice. A small persistent "Demo app, demo money only" message.
 Make a component gallery screen. Render every component from days 2 and 3 in light and dark mode. Use it as your visual test.
 Commit and update the README build log.
+
+Day 4 to-do, in the same format as Day 3.
+
+Goal: a local Supabase database with tables, a signup trigger, security rules, and generated types. The app doesn't change yet.
+
+Steps (about 5 hours)
+
+Set up Supabase locally. Install Docker, then run npx supabase init and npx supabase start. Copy the local URL and anon key it prints into your .env.
+Create a migration. Run npx supabase migration new init_schema. All SQL goes in this file, and none of it gets typed into the dashboard.
+Write the tables. Use the backend spec as your guide: profiles, wallets, transactions, and the bill and PIN tables. Every amount is a bigint in kobo.
+Write the signup trigger. handle_new_user creates the profile and wallet, and records the 50,000 NGN welcome bonus as a top-up transaction.
+Turn on row-level security. Enable it on every table. Users read only their own rows. Block direct writes to money and PIN tables, so only functions can change them. Keep PIN columns hidden from the client.
+Apply it. Run npx supabase db reset. This rebuilds the database from your migrations and tests the SQL.
+Check it by hand. In Studio (localhost:54323), create a test user. Confirm a profile, a wallet, and the bonus transaction appear. Then confirm a second user sees none of the first user's rows.
+Generate types. Run npx supabase gen types typescript --local > src/lib/database.types.ts.
+Add the Supabase client. Create src/lib/supabase.ts using @supabase/supabase-js, react-native-url-polyfill, and a secure session storage adapter.
+Add the CI skeleton. A GitHub Actions workflow that runs lint, typecheck, and supabase db reset on every push.
+Commit and update the README build log.
+
+Packages for today: @supabase/supabase-js, react-native-url-polyfill, expo-secure-store, and @react-native-async-storage/async-storage. Install the Expo ones with npx expo install. The supabase CLI is a dev dependency.
