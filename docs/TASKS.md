@@ -28,3 +28,23 @@ Build Screen. A safe-area wrapper with the background colour and optional paddin
 Build Card. The surface colour, radius, and padding used for the balance and list cards.
 Show them on one test screen. Render every component in both modes, then compare it against the Figma frames side by side.
 Commit and update the README build log.
+
+Day 3 is the shared components, the pieces the later screens are built from.
+
+Goal: a set of reusable components that you check in a component gallery screen. Day 4 onward then moves faster.
+
+Steps (about 5 hours)
+
+Plan the list. From the plan: Keypad, PinDots, OTPInput, Avatar, ListItem, BottomSheet, Skeleton, ErrorBoundary, OfflineBanner, and DemoNotice. Open the Figma frames for each so you build what the design shows.
+Build Keypad. A numeric pad with digits 0 to 9, a delete key, and an onPress callback. It is used for the PIN and the amount screen.
+Build PinDots. 4 dots that fill as digits are entered, with a shake state for a wrong PIN.
+Build OTPInput. 6 boxes for the email code. Support typing, paste, and moving between boxes, and call onComplete when all 6 are filled.
+Build Avatar. An image with an initials fallback and a size option.
+Build ListItem. An icon or avatar, a title, a subtitle, and a right-side amount. Transactions use it.
+Build BottomSheet. Wrap @gorhom/bottom-sheet. Install it today with its peer packages (Reanimated and Gesture Handler are already in the template). Add the gesture handler wrapper to your root layout.
+Build Skeleton. A grey pulsing placeholder for loading states.
+Build ErrorBoundary. Catches render errors and shows a friendly "Something went wrong" screen with a retry button.
+Build OfflineBanner. Install @react-native-community/netinfo today. Show a banner when the phone is offline.
+Build DemoNotice. A small persistent "Demo app, demo money only" message.
+Make a component gallery screen. Render every component from days 2 and 3 in light and dark mode. Use it as your visual test.
+Commit and update the README build log.

@@ -9,6 +9,7 @@ import {
   PlusJakartaSans_700Bold,
 } from "@expo-google-fonts/plus-jakarta-sans";
 import { StatusBar } from "react-native";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 
 SplashScreen.preventAutoHideAsync();
 
@@ -31,8 +32,10 @@ export default function RootLayout() {
 
   return (
     <>
-      <StatusBar />
-      <Stack />
+      <GestureHandlerRootView style={{ flex: 1 }}>
+        <StatusBar />
+        <Stack />
+      </GestureHandlerRootView>
     </>
   );
 }
